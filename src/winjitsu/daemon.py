@@ -32,12 +32,12 @@ _X_CONNECTION_ERRORS = (xerror.ConnectionClosedError, ConnectionError)
 
 
 class _Pending:
-    __slots__ = ("action", "event", "result", "cancelled")
+    __slots__ = ("action", "event", "result", "canceled")
     def __init__(self, action):
         self.action    = action
         self.event     = threading.Event()
         self.result    = []  # populated with one string before event is set
-        self.cancelled = False
+        self.canceled = False
 
 
 _current_pending: "_Pending | None" = None   # last action of the burst in progress
@@ -129,7 +129,7 @@ def _dispatch(action):
 
 
 def _run_action(pending):
-    if pending.cancelled:
+    if pending.canceled:
         return
 
     try:
@@ -157,7 +157,7 @@ class _CommandHandler(socketserver.StreamRequestHandler):
         pending = _schedule_action(received_action)
 
         if not pending.event.wait(timeout=cfg.delay_ms / 1000 + ACTION_TIMEOUT):
-            pending.cancelled = True
+            pending.canceled = True
             log.error("%s did not finish within %s s", received_action, ACTION_TIMEOUT)
             self.wfile.write(b"ERROR: the action did not finish in time\n")
             return

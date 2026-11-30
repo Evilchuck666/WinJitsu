@@ -103,7 +103,7 @@ class DaemonLockTest(_RuntimeDirTestCase):
         with mock.patch.object(client, "_is_winjitsu_process", lambda pid: False):
             self.assertIsNone(client.running_daemon_pid(), "a stale PID must not be trusted")
 
-    def test_daemon_from_before_the_lock_is_recognised_by_its_command_line(self):
+    def test_daemon_from_before_the_lock_is_recognized_by_its_command_line(self):
         client.PID_PATH.write_text("4242")
 
         with mock.patch.object(client, "_is_winjitsu_process", lambda pid: pid == 4242):

@@ -31,7 +31,7 @@ actions:
   cache:
     CC              clear the undo history of every window
 
-config file: ~/.config/winjitsu/config.ini  (XDG_CONFIG_HOME honoured)
+config file: ~/.config/winjitsu/config.ini  (XDG_CONFIG_HOME honored)
   --write-config    write the current settings (defaults, config file and flags) to it
   --read-config     use a different config file path
   --see-config      show active config file and current values
