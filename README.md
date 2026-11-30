@@ -7,9 +7,9 @@
 [![Latest release](https://img.shields.io/github/v/release/Evilchuck666/WinJitsu?label=download&sort=semver)](https://github.com/Evilchuck666/WinJitsu/releases/latest)
 [![Build and tests](https://github.com/Evilchuck666/WinJitsu/actions/workflows/release.yaml/badge.svg?branch=main)](https://github.com/Evilchuck666/WinJitsu/actions/workflows/release.yaml)
 
-**Snap your windows into place, with smooth animations.**
+**Put every window in its place.**
 
-WinJitsu is a slick, animated window management tool for Linux (X11).
+WinJitsu is a slick, animated window management tool for GNU/Linux (X11).
 It allows you to effortlessly snap your active windows to various positions
 on your screen with smooth animations, making your workflow feel more organic and responsive. ✨
 
@@ -46,9 +46,7 @@ Click the preview to watch the full-resolution video ([MP4](site/assets/screensh
 
 [Release notes](https://github.com/Evilchuck666/WinJitsu/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/WinJitsu/releases/latest/download/SHA256SUMS.txt)
 
-## 🚀 Getting started
-
-### 🏹 On Arch‑based systems
+### 🏹 Arch Linux (AUR)
 
 WinJitsu is available in the AUR. You can install it using your favorite AUR helper (e.g., `yay`):
 
@@ -56,13 +54,15 @@ WinJitsu is available in the AUR. You can install it using your favorite AUR hel
 yay -S winjitsu
 ```
 
-### 🐍 From PyPI
+### 🐍 PyPI
 
 ```bash
 pip install WinJitsu
 ```
 
 `xdotool` still has to come from your distribution (see Requirements below).
+
+## 🚀 Getting started
 
 ### ▶️ First run
 

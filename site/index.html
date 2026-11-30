@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WinJitsu — Put every window in its place.</title>
-  <meta name="description" content="Animated window snapping for Linux X11. Send the active window to a half, quarter, centre or another monitor, and undo any move, one step at a time.">
+  <meta name="description" content="Animated window snapping for GNU/Linux (X11). Send the active window to a half, quarter, center or another monitor, and undo any move, one step at a time.">
   <meta name="theme-color" content="#111413">
   <meta property="og:type" content="website">
   <meta property="og:title" content="WinJitsu">
-  <meta property="og:description" content="Animated window snapping for Linux X11. Send the active window to a half, quarter, centre or another monitor, and undo any move, one step at a time.">
+  <meta property="og:description" content="Animated window snapping for GNU/Linux (X11). Send the active window to a half, quarter, center or another monitor, and undo any move, one step at a time.">
   <meta property="og:url" content="https://evilchuck666.github.io/WinJitsu/">
   <link rel="canonical" href="https://evilchuck666.github.io/WinJitsu/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,19 +18,19 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
 <header><a class="brand" href="https://evilchuck666.github.io/WinJitsu/"><span aria-hidden="true">↗</span>WinJitsu</a>
-<nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#start">Downloads</a><a href="https://github.com/Evilchuck666/WinJitsu">GitHub ↗</a></nav></header>
+<nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#start">Get started</a><a href="https://github.com/Evilchuck666/WinJitsu">GitHub ↗</a></nav></header>
 <main id="main">
-<section class="hero" aria-labelledby="headline"><div><p class="eyebrow">Linux desktop tools / Evilchuck666</p>
-<h1 id="headline">Put every window in its place.</h1><p class="lead">Animated window snapping for Linux X11. Send the active window to a half, quarter, centre or another monitor, and undo any move, one step at a time.</p>
+<section class="hero" aria-labelledby="headline"><div><p class="eyebrow">GNU/Linux desktop tools / Evilchuck666</p>
+<h1 id="headline">Put every window in its place.</h1><p class="lead">Animated window snapping for GNU/Linux (X11). Send the active window to a half, quarter, center or another monitor, and undo any move, one step at a time.</p>
 <div class="actions"><a class="button" href="#start">Download WinJitsu <span aria-hidden="true">↓</span></a><a class="button secondary" href="https://github.com/Evilchuck666/WinJitsu">View source</a></div></div>
 <div class="mark" aria-hidden="true"><span>WJ</span></div></section>
-<p class="stack">Python · X11 · xdotool · RandR</p>
-<section class="screenshots" aria-label="Demo video"><p class="eyebrow">In use</p><div class="capture-grid"><figure><video controls muted loop playsinline preload="metadata" width="1920" height="1080" poster="assets/screenshots/winjitsu-demo-poster.jpg" aria-label="WinJitsu demo: a terminal glides to each half and quarter of the screen, the centre, fullscreen and back to where it started, then to the second monitor and back, with each action subtitled."><source src="assets/screenshots/winjitsu-demo.mp4" type="video/mp4"><a href="assets/screenshots/winjitsu-demo.mp4">Download the WinJitsu demo video (MP4, 48 s)</a></video><figcaption>Recorded on a two-monitor X11 desktop: halves, quarters, centre, fullscreen, back to the start and the jump to the next monitor, each action subtitled as it runs.</figcaption></figure></div></section>
-<section id="overview" class="features" aria-label="What you can do"><article><span class="feature-number">01</span><h3>Move with a shortcut</h3><p>Snap to a grid position, centre the window or toggle fullscreen with configurable padding.</p></article>
+<p class="stack">Python · xdotool · RandR · GNU/Linux (X11)</p>
+<section class="screenshots" aria-label="Demo video"><p class="eyebrow">In use</p><div class="capture-grid"><figure><video controls muted loop playsinline preload="metadata" width="1920" height="1080" poster="assets/screenshots/winjitsu-demo-poster.jpg" aria-label="WinJitsu demo: a terminal glides to each half and quarter of the screen, the center, fullscreen and back to where it started, then to the second monitor and back, with each action subtitled."><source src="assets/screenshots/winjitsu-demo.mp4" type="video/mp4"><a href="assets/screenshots/winjitsu-demo.mp4">Download the WinJitsu demo video (MP4, 48 s)</a></video><figcaption>Recorded on a two-monitor X11 desktop: halves, quarters, center, fullscreen, back to the start and the jump to the next monitor, each action subtitled as it runs.</figcaption></figure></div></section>
+<section id="overview" class="features" aria-label="What you can do"><article><span class="feature-number">01</span><h3>Move with a shortcut</h3><p>Snap to a grid position, center the window or toggle fullscreen with configurable padding.</p></article>
 <article><span class="feature-number">02</span><h3>Across your displays</h3><p>Use RandR monitor detection to move windows between screens.</p></article>
 <article><span class="feature-number">03</span><h3>A small background daemon</h3><p>Answer hotkeys and collapse key-repeat bursts, with settings stored in a simple configuration file.</p></article></section>
 <section id="start" class="start" aria-labelledby="start-title"><div><p class="eyebrow">Get started</p><h2 id="start-title">Set up your shortcuts</h2><p>Install WinJitsu, xdotool and python-xlib on an X11 desktop (on Arch-based distributions, a single AUR package covers all three). Start its daemon before using actions, then bind the commands to your window manager&#x27;s shortcuts. See the README for configuration and autostart.</p><ul class="downloads" aria-label="Download WinJitsu v0.5.2">
-<li><a class="button secondary" href="https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.2/winjitsu-0.5.2-py3-none-any.whl"><span class="download-label"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9C6 11 5 14 5 17c0 3 3 4 7 4s7-1 7-4c0-3-1-6-3-8V6a4 4 0 0 0-8 0z" fill="currentColor"/><ellipse cx="12" cy="15" rx="4" ry="5" fill="var(--bg)"/><ellipse cx="10.5" cy="6.5" rx="1" ry="1.5" fill="var(--bg)"/><ellipse cx="13.5" cy="6.5" rx="1" ry="1.5" fill="var(--bg)"/><path d="m9 9 3-2 3 2-3 2zM3 20l4-2 3 4H3zm18 0-4-2-3 4h7z" fill="currentColor"/></svg><span>Linux / X11<small>v0.5.2 · Python wheel (.whl)</small></span></span><span aria-hidden="true">↓</span></a></li>
+<li><a class="button secondary" href="https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.2/winjitsu-0.5.2-py3-none-any.whl"><span class="download-label"><svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9C6 11 5 14 5 17c0 3 3 4 7 4s7-1 7-4c0-3-1-6-3-8V6a4 4 0 0 0-8 0z" fill="currentColor"/><ellipse cx="12" cy="15" rx="4" ry="5" fill="var(--bg)"/><ellipse cx="10.5" cy="6.5" rx="1" ry="1.5" fill="var(--bg)"/><ellipse cx="13.5" cy="6.5" rx="1" ry="1.5" fill="var(--bg)"/><path d="m9 9 3-2 3 2-3 2zM3 20l4-2 3 4H3zm18 0-4-2-3 4h7z" fill="currentColor"/></svg><span>GNU/Linux (X11)<small>v0.5.2 · Python wheel (.whl)</small></span></span><span aria-hidden="true">↓</span></a></li>
 <li><a class="button secondary" href="https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.2/winjitsu-0.5.2.tar.gz"><span>Source code<small>v0.5.2 · .tar.gz</small></span><span aria-hidden="true">↓</span></a></li>
 </ul>
 <p><a href="https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.2/SHA256SUMS.txt">SHA-256 checksums ↓</a> · <a href="https://github.com/Evilchuck666/WinJitsu/releases/latest">Latest release &amp; all downloads ↗</a></p>
