@@ -136,13 +136,13 @@ jobs:
       - name: Run install.sh
         run: su player -c "sh < '$GITHUB_WORKSPACE/site/install.sh'"
 
-      # Packages from 0.5.4 on bring the menu entry and the icon; for older ones the
-      # script puts them in the home folder.
+      # The AUR package brings the menu entry and the icon from 0.5.4 on; when it doesn't,
+      # the script puts them in the home folder. Go by the package's files, not its
+      # version: the AUR PKGBUILD builds main, so its version can run ahead of its files.
       - name: Check the package and run WinJitsu
         run: |
           pacman -Q winjitsu xdotool python-xlib
-          installed=$(pacman -Q winjitsu | cut -d' ' -f2)
-          if [ "$(vercmp "$installed" 0.5.4)" -ge 0 ]; then
+          if pacman -Qlq winjitsu | grep -qx /usr/share/applications/winjitsu.desktop; then
             desktop-file-validate /usr/share/applications/winjitsu.desktop
             test -s /usr/share/icons/hicolor/scalable/apps/winjitsu.svg
             test ! -e /home/player/.local/share/applications/winjitsu.desktop
