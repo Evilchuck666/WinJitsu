@@ -38,6 +38,31 @@ Click the preview to watch the full-resolution video ([MP4](site/assets/screensh
 
 ## 📥 Download
 
+### ⚡ Quick install
+
+One command installs the latest WinJitsu on GNU/Linux, with an entry in your
+application menu and its daemon in your session's autostart. In a terminal:
+
+```bash
+curl -fsSL https://evilchuck666.github.io/WinJitsu/install.sh | sh
+# or: wget -qO- https://evilchuck666.github.io/WinJitsu/install.sh | sh
+```
+
+What the script installs:
+
+- **Arch Linux and derivatives:** the `winjitsu` AUR package, with your AUR
+  helper (paru, yay, pikaur or trizen) or with `makepkg`. It brings `xdotool`
+  and `python-xlib` along.
+- **Other distributions:** the PyPI package with [uv](https://docs.astral.sh/uv/),
+  plus the menu entry and the icon in your home folder. If `xdotool` is missing,
+  the script tells you how to install it.
+
+In an X11 session it also starts the daemon, or restarts it after an update, so
+all that's left is [binding the actions to keys](#binding-keys). Run the command
+again to update. You can read [install.sh](site/install.sh) before running it.
+
+### 📦 Manual download
+
 | Channel | Package |
 | --- | --- |
 | Arch Linux (AUR) | [winjitsu](https://aur.archlinux.org/packages/winjitsu) |
@@ -65,6 +90,9 @@ pip install WinJitsu
 ## 🚀 Getting started
 
 ### ▶️ First run
+
+If you used the install script, the daemon is already running and starts on
+every login, so skip the first line.
 
 ```bash
 winjitsu --daemon   # start the daemon once per session

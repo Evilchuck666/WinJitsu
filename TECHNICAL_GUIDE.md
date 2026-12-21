@@ -51,8 +51,17 @@ When the daemon is running, any `winjitsu [ACTION]` command is sent to it over a
 The daemon writes its log to `~/.local/state/winjitsu/daemon.log` (respects `$XDG_STATE_HOME`); `winjitsu --see-config` shows the path.
 
 > 💡 **Tip:** Start the daemon on login and bind your hotkeys to `winjitsu [ACTION]` — you'll barely notice the tool is even there.
+> The install script already does the first part: it adds `~/.config/autostart/winjitsu.desktop`, which any desktop that
+> follows the XDG autostart spec runs when you log in. Window managers that don't (i3 without `dex`, for one) need
+> `winjitsu --daemon` in their own startup file.
 
 ## Installing from source
+
+For a regular install, the [install script](site/install.sh) does everything below for you (see the README's
+Quick install). It installs the AUR package on Arch Linux and derivatives, or the PyPI package with uv elsewhere,
+adds the menu entry and the icon from `data/` when the package doesn't bring them, adds the autostart entry (an
+existing one is left as it is) and, in an X11 session, starts the daemon or restarts it. The rest of this section is
+for building WinJitsu yourself.
 
 ### Building and Installing Wheel
 

@@ -65,6 +65,10 @@ winjitsu ACTION → cli.main → client.send_command ──Unix socket──▶ 
 - Undo history: `$XDG_CACHE_HOME/winjitsu/state.db` (default `~/.cache/…`).
 - Daemon log: `$XDG_STATE_HOME/winjitsu/daemon.log` (default `~/.local/state/…`), rotated at 256 KiB.
 
+**Packaging data** lives in `data/`: `winjitsu.desktop` (menu entry, `Exec=winjitsu --daemon`, `Icon=winjitsu`) and `winjitsu.svg` (the favicon with its text converted to paths). `arch/PKGBUILD` and `install-nightly.sh` install both; the wheel ships just the Python package.
+
+**Install script:** `site/install.sh` (POSIX sh, GNU/Linux only, served by Pages at `/install.sh`). On Arch-based systems it installs the `winjitsu` AUR package with an AUR helper or `makepkg` (skipped when the AUR's `.SRCINFO` matches `pacman -Q`); elsewhere it runs `uv tool install --upgrade WinJitsu` and writes the menu entry and icon to `~/.local/share`, with `Exec`/`TryExec` rewritten to the absolute path. `data/` files are fetched from the latest release's tag, falling back to `main`. On both it adds `~/.config/autostart/winjitsu.desktop` (left alone if it exists) and, with `DISPLAY` set outside Wayland, runs `--reload-daemon` or `--daemon`. `.github/workflows/installers.yaml` lints it and runs it on Ubuntu (without X, then twice under Xvfb) and in an Arch Linux container with makepkg, on pushes that change it or `data/`, weekly, and by hand after a release.
+
 **Gotchas:**
 - Geometries are the window's outer frame. `xdotool getwindowgeometry` reports the client area, but window managers place the frame at the position given to `windowmove`, and `windowsize` sets the client area; `window.py` converts both ways.
 - A dev daemon run next to the installed one needs its own `XDG_RUNTIME_DIR`, `XDG_CACHE_HOME` and `XDG_STATE_HOME` (the debug configuration in `.vscode/launch.json` sets them): with a newer cache schema it would drop the table the other daemon uses.
@@ -87,4 +91,7 @@ Versions live in `pyproject.toml` (`version`) and `arch/PKGBUILD` (`pkgver`) and
 
 ```bash
 gh workflow run release.yaml -R Evilchuck666/WinJitsu -f version=X.Y.Z --ref main
+gh workflow run installers.yaml -R Evilchuck666/WinJitsu    # once the release is out
 ```
+
+`site/` is deployed to GitHub Pages by `.github/workflows/pages.yaml`, which also checks the exact list of public files: update its count when adding or removing one.
