@@ -67,7 +67,7 @@ again to update. You can read [install.sh](site/install.sh) before running it.
 | --- | --- |
 | Arch Linux (AUR) | [winjitsu](https://aur.archlinux.org/packages/winjitsu) |
 | PyPI | [WinJitsu](https://pypi.org/project/WinJitsu/) |
-| GitHub release | [Wheel (v0.5.3)](https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.3/winjitsu-0.5.3-py3-none-any.whl) · [Source archive](https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.3/winjitsu-0.5.3.tar.gz) · [All downloads](https://github.com/Evilchuck666/WinJitsu/releases/latest) |
+| GitHub release | [Wheel (v0.5.4)](https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.4/winjitsu-0.5.4-py3-none-any.whl) · [Source archive](https://github.com/Evilchuck666/WinJitsu/releases/download/v0.5.4/winjitsu-0.5.4.tar.gz) · [All downloads](https://github.com/Evilchuck666/WinJitsu/releases/latest) |
 
 [Release notes](https://github.com/Evilchuck666/WinJitsu/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/WinJitsu/releases/latest/download/SHA256SUMS.txt)
 
