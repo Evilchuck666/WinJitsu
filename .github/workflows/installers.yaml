@@ -1,0 +1,154 @@
+name: Test install script
+
+# Checks site/install.sh and runs it the way the documented one-liner does (the script
+# read from stdin, as with 'curl ... | sh') on Ubuntu, which takes the PyPI path, and in
+# an Arch Linux container without an AUR helper, which builds the AUR package with
+# makepkg. It installs the latest published release, so the weekly run also catches
+# breakage outside this repository (the AUR, PyPI, uv, the Arch mirrors). Run it by
+# hand after a release:
+#   gh workflow run installers.yaml -R Evilchuck666/WinJitsu
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/install.sh'
+      - 'data/**'
+      - '.github/workflows/installers.yaml'
+  pull_request:
+    paths:
+      - 'site/install.sh'
+      - 'data/**'
+      - '.github/workflows/installers.yaml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The JavaScript actions below run on Node 24.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+concurrency:
+  group: installers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Check the script
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: ASCII only
+        shell: bash
+        run: |
+          if LC_ALL=C grep -nP '[^\x00-\x7F]' site/install.sh data/winjitsu.desktop data/winjitsu.svg; then
+            echo "::error::The install script and data/ must be ASCII only."
+            exit 1
+          fi
+
+      - name: Check install.sh
+        run: |
+          sh -n site/install.sh
+          shellcheck -s sh site/install.sh
+
+      - name: Check the menu entry
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq desktop-file-utils
+          desktop-file-validate data/winjitsu.desktop
+
+  # Other distributions: the PyPI package with uv, the menu entry, the icon and the
+  # autostart entry; then, in an X11 session (Xvfb), starting and restarting the daemon.
+  install-ubuntu:
+    name: Install (ubuntu-24.04)
+    needs: lint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run install.sh without X11 or xdotool
+        run: sh < site/install.sh
+
+      - name: Check the files and run WinJitsu
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq desktop-file-utils
+          entry="$HOME/.local/share/applications/winjitsu.desktop"
+          autostart="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/winjitsu.desktop"
+          desktop-file-validate "$entry"
+          desktop-file-validate "$autostart"
+          test -s "$HOME/.local/share/icons/hicolor/scalable/apps/winjitsu.svg"
+          "$(sed -n 's/^TryExec=//p' "$entry")" --help
+
+      - name: Run install.sh twice in an X11 session
+        run: |
+          sudo apt-get install -y -qq xdotool xvfb
+          Xvfb :99 -nolisten tcp &
+          for _ in $(seq 40); do [ -S /tmp/.X11-unix/X99 ] && break; sleep 0.25; done
+          export DISPLAY=:99
+          # The daemon's socket goes in XDG_RUNTIME_DIR, which a session would provide.
+          if [ ! -w "${XDG_RUNTIME_DIR:-/nonexistent}" ]; then
+            export XDG_RUNTIME_DIR="$RUNNER_TEMP/xdg-runtime"
+            mkdir -m 700 -p "$XDG_RUNTIME_DIR"
+          fi
+          sh < site/install.sh | tee first.log
+          grep -qF "Started WinJitsu's daemon." first.log
+          sh < site/install.sh | tee second.log
+          grep -qF "Restarted WinJitsu's daemon." second.log
+          # An action the daemon answers without a window: clear the undo history.
+          "$(sed -n 's/^TryExec=//p' "$HOME/.local/share/applications/winjitsu.desktop")" CC
+
+  # Arch Linux without an AUR helper: install.sh builds the AUR package with makepkg.
+  install-arch:
+    name: Install (Arch Linux, makepkg)
+    needs: lint
+    runs-on: ubuntu-24.04
+    container: archlinux:base-devel
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # makepkg refuses root, and the script asks sudo for pacman.
+      - name: Add a user with sudo
+        run: |
+          pacman -Syu --noconfirm --needed sudo desktop-file-utils
+          useradd -m player
+          echo 'player ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/player
+
+      - name: Run install.sh
+        run: su player -c "sh < '$GITHUB_WORKSPACE/site/install.sh'"
+
+      # Packages from 0.5.4 on bring the menu entry and the icon; for older ones the
+      # script puts them in the home folder.
+      - name: Check the package and run WinJitsu
+        run: |
+          pacman -Q winjitsu xdotool python-xlib
+          installed=$(pacman -Q winjitsu | cut -d' ' -f2)
+          if [ "$(vercmp "$installed" 0.5.4)" -ge 0 ]; then
+            desktop-file-validate /usr/share/applications/winjitsu.desktop
+            test -s /usr/share/icons/hicolor/scalable/apps/winjitsu.svg
+            test ! -e /home/player/.local/share/applications/winjitsu.desktop
+          else
+            desktop-file-validate /home/player/.local/share/applications/winjitsu.desktop
+            test -s /home/player/.local/share/icons/hicolor/scalable/apps/winjitsu.svg
+          fi
+          desktop-file-validate /home/player/.config/autostart/winjitsu.desktop
+          su player -c 'winjitsu --help'
