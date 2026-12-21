@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WinJitsu
+GenericName=Window snapping
+Comment=Start the WinJitsu daemon, which snaps windows to halves, quarters and monitors from your hotkeys
+Exec=winjitsu --daemon
+Icon=winjitsu
+Terminal=false
+Categories=Utility;
+Keywords=window;snap;tiling;x11;monitor;hotkey;
+StartupNotify=false

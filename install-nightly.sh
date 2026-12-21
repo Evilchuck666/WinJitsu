@@ -58,7 +58,7 @@ wheel=$(basename "$workdir"/dist/*.whl)
 
 # --- Package ----------------------------------------------------------------
 mkdir "$workdir/pkgbuild"
-cp "$workdir/dist/$wheel" "$workdir/pkgbuild/"
+cp "$workdir/dist/$wheel" "$workdir/tree/data/winjitsu.desktop" "$workdir/tree/data/winjitsu.svg" "$workdir/pkgbuild/"
 # The variables below come from arch/PKGBUILD.
 # shellcheck disable=SC1091,SC2154
 (
@@ -74,11 +74,13 @@ url=$(printf '%q' "$url")
 license=($(printf '%q ' "${license[@]}"))
 depends=($(printf '%q ' "${depends[@]}"))
 makedepends=(python-installer)
-source=($(printf '%q' "$wheel"))
-sha256sums=(SKIP)
+source=($(printf '%q' "$wheel") winjitsu.desktop winjitsu.svg)
+sha256sums=(SKIP SKIP SKIP)
 
 package() {
     python -m installer --destdir="\$pkgdir" "\$srcdir/$wheel"
+    install -Dm644 "\$srcdir/winjitsu.desktop" "\$pkgdir/usr/share/applications/winjitsu.desktop"
+    install -Dm644 "\$srcdir/winjitsu.svg" "\$pkgdir/usr/share/icons/hicolor/scalable/apps/winjitsu.svg"
 }
 EOF
 )
